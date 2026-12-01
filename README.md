@@ -218,6 +218,32 @@ curl https://thejqapi.com/process \
   -d '{"input":{"name":"Alice"},"filter":".name"}'
 ```
 
+## Use jq with Zapier
+
+Zapier · MCP, SDK, webhook trigger, schedule, app event
+
+Use the JQ app in Zapier to run a jq filter on data from your other apps. A Zap starts on a schedule, a webhook, or an app event. The JQ step changes the JSON. The next step sends the result to another app.
+
+JQ actions in Zapier:
+
+- **Process JSON With Jq** runs a jq filter on one JSON value. It uses the Input JSON and jq Filter fields, and an optional Slurp Mode.
+- **Process JSON From URL With Jq** gets JSON from a public HTTPS URL and runs a jq filter on it. The URL must not need a login, cookies, or private network access.
+- **Process Line Items With Jq** runs a jq filter on an array of line items.
+
+Example Zap, webhook to Google Sheets:
+
+1. **Webhooks by Zapier: Catch Hook.** A service sends a JSON payload to your Zapier webhook URL. This starts the Zap.
+2. **JQ: Process JSON With Jq.** The filter `.customer.email` gets one value from the payload.
+3. **Google Sheets: Create Spreadsheet Row.** Zapier adds the Result field to a new row.
+
+Describe the automation to an AI tool that you already use. Your AI tool builds the Zap, and Zapier keeps it running after the conversation ends. To set up, connect Zapier to Claude or ChatGPT. For other AI tools, follow the [Zapier MCP quickstart](https://docs.zapier.com/mcp/get-started/quickstart). You can also build the same Zap in the Zap editor on Zapier's website.
+
+Zapier asks for an API Token when you connect JQ. Enter a secret UUID. To make one, click "Generate new key" at [thejqapi.com/access](https://thejqapi.com/access), or run `uuidgen`. Zapier keeps the token and handles the login for each app in your Zap.
+
+For developers and AI agents: Zapier MCP is a hosted MCP server at `https://mcp.zapier.com/api/v1/connect` (Streamable HTTP, OAuth). The Zapier SDK (TypeScript) installs with `npm install @zapier/zapier-sdk`. The JQ app slug on Zapier is `jq`. For current availability, plans, and prices, read [Zapier's guide to building Zaps from an AI tool](https://docs.zapier.com/zaps/get-started-with-zaps).
+
+[Use JQ with Zapier](https://zapier.com/apps/jq/integrations) · [Zapier guide on thejqapi.com](https://thejqapi.com/api#zapier)
+
 ## Verify MCP independently
 
 With Node.js 22 or later:
